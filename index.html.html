@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool Báo Giá Xe Tải - Showroom Ô Tô Tây Đô</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+        body { font-family: 'Roboto', sans-serif; }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; padding: 0 !important; }
+            .print-container { shadow: none !important; border: none !important; width: 100% !important; max-width: 100% !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+    <!-- HEADER / BRANDING -->
+    <header class="bg-gradient-to-r from-red-800 via-red-700 to-blue-900 text-white shadow-xl no-print">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <div class="bg-white p-2 rounded-xl shadow-md">
+                    <i class="fa-solid fa-truck-monster text-3xl text-red-700"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-black tracking-wider uppercase">SHOWROOM Ô TÔ TÂY ĐÔ</h1>
+                    <p class="text-xs text-red-200 font-medium">Hệ Thống Báo Giá Xe Thương Mại & Xe Tải Chuyên Nghiệp</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="bg-red-600/80 backdrop-blur text-white text-xs px-3 py-1.5 rounded-full font-semibold border border-red-400">
+                    <i class="fa-solid fa-phone mr-1"></i> Hotline: 0352.757.084
+                </span>
+                <span class="bg-blue-800/80 backdrop-blur text-white text-xs px-3 py-1.5 rounded-full font-semibold border border-blue-400">
+                    <i class="fa-solid fa-location-dot mr-1"></i> Cần Thơ / An Giang
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- CỘT NHẬP THÔNG TIN (BÊN TRÁI - 7 COLS) -->
+            <div class="lg:col-span-7 space-y-5 no-print">
+
+                <!-- 1. THÔNG TIN KHÁCH HÀNG & NVKD -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-red-800 border-b pb-2 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-id-card text-red-600"></i> 1. Thông Tin Khách Hàng & NVKD
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block font-medium mb-1">Tên khách hàng / Công ty</label>
+                            <input type="text" id="custName" value="Anh Nguyễn Văn Nam" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1">Số điện thoại khách hàng</label>
+                            <input type="text" id="custPhone" value="0988123456" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block font-medium mb-1">Nhân viên kinh doanh (NVKD)</label>
+                            <input type="text" id="staffName" value="Trần Tuấn Anh" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. CHỌN XE & TẢI TRỌNG -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-red-800 border-b pb-2 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-truck text-red-600"></i> 2. Chọn Xe Tải & Địa Phương
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-4">
+                        <div>
+                            <label class="block font-medium mb-1">Thương hiệu / Hãng xe (*)</label>
+                            <select id="brandSelect" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-red-500 font-semibold text-slate-700">
+                                <option value="Hyundai">Hyundai</option>
+                                <option value="JAC">JAC</option>
+                                <option value="SRM">SRM</option>
+                                <option value="Dongfeng">Dongfeng</option>
+                                <option value="FawTiger">FawTiger</option>
+                                <option value="Đồng Vàng">Đồng Vàng</option>
+                                <option value="Foton">Foton</option>
+                                <option value="Suzuki">Suzuki</option>
+                                <option value="Teraco">Teraco</option>
+                                <option value="Chiến Thắng">Chiến Thắng</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1">Model / Mẫu xe tải (*)</label>
+                            <div class="space-y-1.5">
+                                <select id="modelSelect" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-red-500 font-semibold text-slate-700">
+                                    <!-- Populated via JS -->
+                                </select>
+                                <input type="text" id="customModel" placeholder="Hoặc tự nhập tên Model xe..." class="w-full p-2 border rounded-lg text-xs focus:ring-2 focus:ring-red-500">
+                                
+                                <div class="pt-1">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Tải trọng xe tự nhập (VNĐ / Tấn):</label>
+                                    <input type="text" id="customPayloadText" placeholder="Ví dụ: 1.9 Tấn, 3.5 Tấn, 8 Tấn..." class="w-full p-2 border border-slate-300 rounded-lg text-xs font-semibold focus:ring-2 focus:ring-red-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KHUNG PHÂN NHÓM TẢI TRỌNG DÙNG ĐỂ TÍNH PHÍ PHÙ HỢP -->
+                        <div>
+                            <label class="block font-bold text-red-700 mb-1">Khung tải trọng (Tính Phí Dịch Vụ QĐ 03/2026) (*)</label>
+                            <select id="truckPayloadGroup" class="w-full p-2.5 border border-red-300 rounded-lg focus:ring-2 focus:ring-red-500 font-bold bg-red-50/30 text-slate-800">
+                                <option value="under_1t">&lt; 1 Tấn (Hoặc du lịch dưới 7 chỗ)</option>
+                                <option value="1t_3t49" selected>Từ 1 Tấn - 3.49 Tấn</option>
+                                <option value="3t5_7t5">Từ 3.5 Tấn - 7.5 Tấn (Hoặc du lịch 16 chỗ)</option>
+                                <option value="7t6_10t">Từ 7.6 Tấn - 10 Tấn</option>
+                                <option value="11t_18t">Từ 11 Tấn - 18 Tấn</option>
+                                <option value="over_18t">Trên 18 Tấn</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1">Tỉnh / Thành phố đăng ký</label>
+                            <select id="provinceSelect" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-red-500 font-medium">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+
+                        <!-- BỔ SUNG MỤC MÀU BIỂN SỐ -->
+                        <div class="md:col-span-2">
+                            <label class="block font-bold text-slate-800 mb-1">Loại biển số đăng ký (*)</label>
+                            <div class="flex gap-6 text-sm font-semibold pt-1">
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="plateType" value="Biển trắng" checked class="w-4 h-4 text-red-600 focus:ring-red-500 mr-2"> 
+                                    <span class="bg-slate-100 border px-2.5 py-1 rounded text-slate-800 flex items-center gap-1.5"><i class="fa-solid fa-id-card text-slate-500"></i> Biển trắng (Cá nhân/Không kinh doanh)</span>
+                                </label>
+                                <label class="inline-flex items-center cursor-pointer">
+                                    <input type="radio" name="plateType" value="Biển vàng" class="w-4 h-4 text-amber-500 focus:ring-amber-500 mr-2"> 
+                                    <span class="bg-amber-100 border border-amber-300 px-2.5 py-1 rounded text-amber-900 flex items-center gap-1.5"><i class="fa-solid fa-id-card text-amber-600"></i> Biển vàng (Kinh doanh vận tải)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm border-t pt-4">
+                        <div>
+                            <label class="block font-medium mb-1">Giá xe niêm yết (VNĐ)</label>
+                            <input type="number" id="basePrice" class="w-full p-2.5 border rounded-lg font-extrabold text-red-700 text-base focus:ring-2 focus:ring-red-500">
+                        </div>
+                        <div>
+                            <label class="block font-medium mb-1">Khuyến mại tiền mặt (VNĐ)</label>
+                            <input type="number" id="cashDiscount" value="15000000" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-red-500 text-emerald-700 font-bold">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. CÁC KHOẢN PHÍ LĂN BÁNH -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-red-800 border-b pb-2 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator text-red-600"></i> 3. Các Khoản Phí Lăn Bánh
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        
+                        <!-- 1. Phí trước bạ -->
+                        <div>
+                            <label class="block font-medium mb-1">1. Phí trước bạ (%)</label>
+                            <select id="taxPercent" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-red-500 font-semibold">
+                                <option value="2" selected>2% (Xe tải tiêu chuẩn)</option>
+                                <option value="2.1">2.1%</option>
+                                <option value="2.2">2.2%</option>
+                                <option value="2.3">2.3%</option>
+                                <option value="6">6% (Xe bán tải/van)</option>
+                                <option value="10">10% (Xe du lịch)</option>
+                                <option value="0">0% (Miễn phí trước bạ)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- 2. Bảo hiểm TNDS bắt buộc -->
+                        <div>
+                            <label class="block font-medium mb-1">2. Bảo hiểm TNDS bắt buộc (1 năm)</label>
+                            <select id="feeTNDSSelect" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-red-500 font-semibold">
+                                <option value="938300" selected>Dưới 3 Tấn (938.300 VNĐ/năm)</option>
+                                <option value="1826000">Từ 3 Tấn - 8 Tấn (1.826.000 VNĐ/năm)</option>
+                                <option value="3020600">Từ 8 Tấn - 15 Tấn (3.020.600 VNĐ/năm)</option>
+                                <option value="3520000">Trên 15 Tấn (3.520.000 VNĐ/năm)</option>
+                                <option value="custom">Tự nhập số tiền khác...</option>
+                            </select>
+                            <input type="number" id="feeTNDSCustom" placeholder="Nhập tiền TNDS tự chọn..." class="hidden w-full mt-1.5 p-2 border rounded-lg text-xs font-semibold">
+                        </div>
+
+                        <!-- 3. Bảo hiểm thân xe -->
+                        <div>
+                            <label class="block font-medium mb-1">3. Bảo hiểm thân xe (Tự tính %)</label>
+                            <div class="grid grid-cols-12 gap-2">
+                                <select id="feeBodyInsRate" class="col-span-5 p-2 border rounded-lg text-xs font-bold bg-amber-50 focus:ring-2 focus:ring-red-500">
+                                    <option value="0">Không tính</option>
+                                    <option value="0.011">x 1.1%</option>
+                                    <option value="0.012">x 1.2%</option>
+                                    <option value="0.013">x 1.3%</option>
+                                    <option value="0.014">x 1.4%</option>
+                                    <option value="0.015" selected>x 1.5%</option>
+                                    <option value="custom">Tự nhập đ</option>
+                                </select>
+                                <input type="number" id="feeBodyInsurance" value="0" placeholder="Thành tiền..." class="col-span-7 p-2 border rounded-lg text-xs font-semibold focus:ring-2 focus:ring-red-500">
+                            </div>
+                        </div>
+
+                        <!-- 4. Phí bảo trì đường bộ -->
+                        <div>
+                            <label class="block font-medium mb-1">4. Phí bảo trì đường bộ (1 năm)</label>
+                            <select id="feeRoadSelect" class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-red-500 font-semibold">
+                                <option value="2160000" selected>Dưới 4 Tấn (2.160.000 đ/năm)</option>
+                                <option value="3240000">Từ 4 Tấn đến dưới 8 Tấn (3.240.000 đ/năm)</option>
+                                <option value="4680000">Từ 8 Tấn đến dưới 13 Tấn (4.680.000 đ/năm)</option>
+                                <option value="7080000">Từ 13 Tấn đến dưới 19 Tấn (7.080.000 đ/năm)</option>
+                                <option value="8640000">Từ 19 Tấn đến dưới 27 Tấn (8.640.000 đ/năm)</option>
+                                <option value="12480000">Từ 27 Tấn trở lên (12.480.000 đ/năm)</option>
+                                <option value="custom">Tự nhập số tiền khác...</option>
+                            </select>
+                            <input type="number" id="feeRoadCustom" placeholder="Nhập phí đường bộ tự chọn..." class="hidden w-full mt-1.5 p-2 border rounded-lg text-xs font-semibold">
+                        </div>
+
+                        <!-- 5. PHÍ DỊCH VỤ ĐĂNG KÝ TỰ ĐỘNG THEO KM -->
+                        <div class="md:col-span-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <label class="block font-bold text-red-800 mb-1 flex justify-between items-center">
+                                <span>5. Phí dịch vụ đăng ký đăng kiểm (Tự tính theo KM / Khoảng cách)</span>
+                                <span class="text-[10px] bg-red-100 text-red-700 px-2 py-0.5 rounded font-normal">QĐ 03/2026/QĐ-TĐ</span>
+                            </label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                                <div>
+                                    <span class="block mb-1 text-slate-600">Khoảng cách từ Showroom đến Nơi ĐK:</span>
+                                    <select id="distanceGroup" class="w-full p-2 border rounded-lg font-semibold text-slate-800 focus:ring-2 focus:ring-red-500">
+                                        <option value="d1" selected>Dưới 50 km</option>
+                                        <option value="d2">Từ 51 đến 70 km</option>
+                                        <option value="d3">Từ 71 đến 90 km</option>
+                                        <option value="d4">Từ 91 đến 110 km</option>
+                                        <option value="d5">Từ 111 đến 130 km</option>
+                                        <option value="d6">Từ 131 đến 150 km</option>
+                                        <option value="d7">Từ 151 đến 170 km</option>
+                                        <option value="d8">Từ 171 đến 190 km</option>
+                                        <option value="d9">Từ 191 đến 210 km</option>
+                                        <option value="d10">Từ 211 đến 240 km</option>
+                                        <option value="d11">Từ 241 đến 270 km</option>
+                                        <option value="d12">Từ 271 đến 300 km</option>
+                                        <option value="manual">Tự nhập số tiền khác...</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <span class="block mb-1 text-slate-600">Thành tiền phí dịch vụ (VNĐ):</span>
+                                    <input type="number" id="feeService" class="w-full p-2 border rounded-lg font-bold text-red-700 text-sm focus:ring-2 focus:ring-red-500">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 4. QUÀ TẶNG PHỤ KIỆN -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-red-800 border-b pb-2 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-gift text-red-600"></i> 4. Quà Tặng Phụ Kiện Đi Kèm
+                    </h3>
+                    <div class="text-sm">
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                            <label class="inline-flex items-center"><input type="checkbox" class="acc-item rounded text-red-600" value="Mica biển số" checked> <span class="ml-1.5 font-medium">Mica biển số</span></label>
+                            <label class="inline-flex items-center"><input type="checkbox" class="acc-item rounded text-red-600" value="Decal" checked> <span class="ml-1.5 font-medium">Decal</span></label>
+                            <label class="inline-flex items-center"><input type="checkbox" class="acc-item rounded text-red-600" value="Bao da tay lái" checked> <span class="ml-1.5">Bao da tay lái</span></label>
+                            <label class="inline-flex items-center"><input type="checkbox" class="acc-item rounded text-red-600" value="Thảm lót sàn" checked> <span class="ml-1.5">Thảm lót sàn</span></label>
+                            <label class="inline-flex items-center"><input type="checkbox" class="acc-item rounded text-red-600" value="Phim cách nhiệt"> <span class="ml-1.5">Phim cách nhiệt</span></label>
+                            <label class="inline-flex items-center"><input type="checkbox" class="acc-item rounded text-red-600" value="Bạt phủ xe"> <span class="ml-1.5">Bạt phủ xe</span></label>
+                            <label class="inline-flex items-center"><input type="checkbox" class="acc-item rounded text-red-600" value="Bình chữa cháy"> <span class="ml-1.5">Bình chữa cháy</span></label>
+                            <label class="inline-flex items-center"><input type="checkbox" class="acc-item rounded text-red-600" value="Búa thoát hiểm"> <span class="ml-1.5">Búa thoát hiểm</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. THANH TOÁN & TRẢ GÓP -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <h3 class="font-bold text-red-800 border-b pb-2 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-credit-card text-red-600"></i> 5. Hình Thức Thanh Toán & Tính Khoản Vay
+                    </h3>
+                    <div class="flex gap-6 mb-4 text-sm font-semibold">
+                        <label class="flex items-center cursor-pointer text-slate-800">
+                            <input type="radio" name="payType" value="cash" checked class="w-4 h-4 text-red-600 focus:ring-red-500 mr-2"> Trả thẳng (100%)
+                        </label>
+                        <label class="flex items-center cursor-pointer text-slate-800">
+                            <input type="radio" name="payType" value="installment" class="w-4 h-4 text-red-600 focus:ring-red-500 mr-2"> Trả góp qua Ngân hàng
+                        </label>
+                    </div>
+
+                    <div id="installmentBox" class="hidden p-4 bg-red-50/50 rounded-xl border border-red-200 space-y-3 text-sm">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block font-medium mb-1">Tỷ lệ trả trước (%)</label>
+                                <select id="prepayPercent" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-red-500">
+                                    <option value="15">15%</option>
+                                    <option value="20">20%</option>
+                                    <option value="25">25%</option>
+                                    <option value="30" selected>30%</option>
+                                    <option value="50">50%</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-medium mb-1">Lãi suất (%/năm)</label>
+                                <input type="number" id="interestRate" value="8.0" step="0.1" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-red-500">
+                            </div>
+                            <div>
+                                <label class="block font-medium mb-1">Thời hạn vay (Tháng)</label>
+                                <select id="loanTerm" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-red-500">
+                                    <option value="12">12 tháng (1 năm)</option>
+                                    <option value="24">24 tháng (2 năm)</option>
+                                    <option value="36">36 tháng (3 năm)</option>
+                                    <option value="48">48 tháng (4 năm)</option>
+                                    <option value="60">60 tháng (5 năm)</option>
+                                    <option value="72">72 tháng (6 năm)</option>
+                                    <option value="84" selected>84 tháng (7 năm)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CỘT BÁO GIÁ XUẤT RA (BÊN PHẢI - 5 COLS) -->
+            <div class="lg:col-span-5">
+                <div id="printArea" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xl sticky top-6 print-container">
+                    
+                    <!-- Header Báo Giá Showroom -->
+                    <div class="border-b-2 border-red-800 pb-3 mb-4 flex justify-between items-start">
+                        <div>
+                            <h2 class="text-xl font-black text-red-800 uppercase tracking-tight">Ô TÔ TÂY ĐÔ</h2>
+                            <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">BẢNG BÁO GIÁ LĂN BÁNH XE TẢI</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-bold text-slate-700 block">Ngày: <span id="outDate">--/--/----</span></span>
+                            <span class="text-xs font-bold text-red-700 block">Hotline: 0352.757.084</span>
+                        </div>
+                    </div>
+
+                    <!-- Khách hàng & Xe -->
+                    <div class="bg-slate-50 p-3 rounded-lg text-xs space-y-1.5 mb-3 border border-slate-200">
+                        <div class="flex justify-between">
+                            <span>Khách hàng: <strong id="outCustName" class="text-slate-900">---</strong></span>
+                            <span>SĐT: <strong id="outCustPhone">---</strong></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Mẫu xe: <strong id="outCarFull" class="text-red-700">---</strong></span>
+                            <span>Đăng ký tại: <strong id="outProvinceName">---</strong></span>
+                        </div>
+                        <div class="flex justify-between border-t pt-1 border-slate-200/80">
+                            <span>Đăng ký biển: <strong id="outPlateType" class="text-amber-800 font-bold">Biển trắng</strong></span>
+                            <span>NVKD: <strong id="outStaffName" class="text-slate-900">Trần Tuấn Anh</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Bảng tính chi phí chi tiết -->
+                    <table class="w-full text-xs text-left mb-3 border-collapse">
+                        <thead>
+                            <tr class="bg-red-800 text-white">
+                                <th class="p-2 rounded-tl">Hạng Mục Tính Chi Phí</th>
+                                <th class="p-2 text-right rounded-tr">Thành Tiền (VNĐ)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-1.5 font-medium">1. Giá xe niêm yết</td>
+                                <td class="p-1.5 text-right font-bold" id="outBasePrice">0 đ</td>
+                            </tr>
+                            <tr class="text-emerald-700 font-medium">
+                                <td class="p-1.5">(-) Khuyến mại tiền mặt</td>
+                                <td class="p-1.5 text-right" id="outCashDiscount">-0 đ</td>
+                            </tr>
+                            <tr class="font-bold bg-slate-100 text-slate-800">
+                                <td class="p-1.5">GIÁ BÁN THỰC TẾ XE</td>
+                                <td class="p-1.5 text-right text-red-700" id="outNetPrice">0 đ</td>
+                            </tr>
+                            <tr><td colspan="2" class="p-1 font-bold bg-slate-200/60 text-slate-700">Các khoản phí đăng ký & lưu hành (Dự kiến):</td></tr>
+                            <tr>
+                                <td class="p-1.5 pl-3">▪ Phí trước bạ (<span id="outTaxRate">2%</span>)</td>
+                                <td class="p-1.5 text-right" id="outTax">0 đ</td>
+                            </tr>
+                            <tr>
+                                <td class="p-1.5 pl-3">▪ Bảo hiểm TNDS bắt buộc (1 năm)</td>
+                                <td class="p-1.5 text-right" id="outTNDS">0 đ</td>
+                            </tr>
+                            <tr>
+                                <td class="p-1.5 pl-3">▪ Bảo hiểm thân xe</td>
+                                <td class="p-1.5 text-right" id="outBodyIns">0 đ</td>
+                            </tr>
+                            <tr>
+                                <td class="p-1.5 pl-3">▪ Phí bảo trì đường bộ (1 năm)</td>
+                                <td class="p-1.5 text-right" id="outRoad">0 đ</td>
+                            </tr>
+                            <tr>
+                                <td class="p-1.5 pl-3">▪ Phí dịch vụ đăng ký đăng kiểm</td>
+                                <td class="p-1.5 text-right" id="outService">0 đ</td>
+                            </tr>
+                            
+                            <!-- BỔ SUNG 2 DÒNG TỔNG LĂN BÁNH: MUA TIỀN MẶT & MUA TRẢ GÓP -->
+                            <tr class="font-bold text-xs bg-amber-50 text-amber-900 border-t border-amber-200">
+                                <td class="p-2">Tổng lăn bánh (Mua tiền mặt - Không BH Thân xe)</td>
+                                <td class="p-2 text-right text-amber-800" id="outTotalCashPrice">0 đ</td>
+                            </tr>
+                            <tr class="font-black text-sm bg-red-100/90 text-red-900 border-t-2 border-red-800">
+                                <td class="p-2">TỔNG LĂN BÁNH (Đầy đủ - Mua trả góp)</td>
+                                <td class="p-2 text-right text-red-700 text-base" id="outTotalPrice">0 đ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Quà tặng kèm -->
+                    <div class="mb-3 text-xs bg-amber-50 p-2.5 rounded-lg border border-amber-200">
+                        <p class="font-bold text-amber-900">🎁 Quà tặng phụ kiện kèm theo:</p>
+                        <p id="outAccList" class="text-amber-800 italic mt-0.5">Chưa chọn quà tặng</p>
+                    </div>
+
+                    <!-- Bảng tính Trả góp Ngân hàng -->
+                    <div id="outInstallmentDetail" class="hidden border-t pt-2 mb-3 text-xs bg-blue-50/80 p-3 rounded-lg border border-blue-200">
+                        <p class="font-bold text-blue-900 mb-1 uppercase tracking-wide">Dự toán khoản vay ngân hàng:</p>
+                        <div class="grid grid-cols-2 gap-y-1 gap-x-2 text-slate-700 mb-3">
+                            <span>Trả trước (<span id="outPrepayPct">30%</span>):</span> <strong id="outPrepay" class="text-right text-slate-900">0 đ</strong>
+                            <span>Số tiền vay NH:</span> <strong id="outLoan" class="text-right text-slate-900">0 đ</strong>
+                            <span>Thời hạn vay:</span> <strong id="outTerm" class="text-right text-slate-900">84 tháng</strong>
+                            <span>Góp tháng đầu tiên:</span> <strong id="outFirstMonthEMI" class="text-right text-red-700 font-bold">0 đ</strong>
+                            <span>Tổng tiền lãi dự kiến:</span> <strong id="outTotalInterest" class="text-right text-slate-900">0 đ</strong>
+                            <span>Tổng tiền phải trả:</span> <strong id="outTotalPay" class="text-right text-slate-900 font-bold">0 đ</strong>
+                        </div>
+
+                        <!-- LỊCH TRẢ GỐC LÃI -->
+                        <div class="border-t border-blue-200 pt-2">
+                            <p class="font-bold text-blue-900 mb-1 flex justify-between items-center">
+                                <span>BẢNG CHIẾT TÍNH GỐC LÃI HÀNG THÁNG</span>
+                                <span class="text-[10px] text-slate-500 font-normal italic">(Rút gọn 12 tháng đầu)</span>
+                            </p>
+                            <div class="max-h-48 overflow-y-auto border border-blue-200 rounded-lg">
+                                <table class="w-full text-[11px] text-center border-collapse bg-white">
+                                    <thead class="bg-blue-900 text-white sticky top-0">
+                                        <tr>
+                                            <th class="p-1">Kỳ</th>
+                                            <th class="p-1 text-right">Gốc trả</th>
+                                            <th class="p-1 text-right">Lãi trả</th>
+                                            <th class="p-1 text-right pr-2">Tổng trả</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="scheduleTableBody" class="divide-y divide-slate-100">
+                                        <!-- Render via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ghi chú footer -->
+                    <div class="text-center my-3 text-[11px] text-slate-600 font-medium leading-relaxed bg-slate-50 p-2 rounded-lg border border-slate-200">
+                        <p class="italic text-slate-500">Báo giá có giá trị tại thời điểm báo giá. Giá lăn bánh thực tế có thể thay đổi tùy thuộc vào thời điểm mua xe.</p>
+                        <p class="font-bold text-red-800 mt-1">Rất hân hạnh được phục vụ Quý Khách Hàng!</p>
+                    </div>
+
+                    <!-- CÁC NÚT HÀNH ĐỘNG -->
+                    <div class="space-y-2 pt-1 no-print">
+                        <button onclick="window.print()" class="w-full bg-gradient-to-r from-red-700 to-red-800 hover:from-red-800 hover:to-red-900 text-white font-bold py-2.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-pdf"></i> In / Xuất Báo Giá PDF
+                        </button>
+                        <button onclick="sendZalo()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-xl transition flex items-center justify-center gap-1.5 text-xs shadow">
+                            <i class="fa-solid fa-paper-plane"></i> Gửi Qua Zalo
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- JS SCRIPTS & MATRIX DATABASE -->
+    <script>
+        const feeMatrix = {
+            d1:  { under_1t: 2600000, "1t_3t49": 2900000, "3t5_7t5": 3200000, "7t6_10t": 3500000, "11t_18t": 4500000, over_18t: 5000000 },
+            d2:  { under_1t: 2800000, "1t_3t49": 3200000, "3t5_7t5": 3800000, "7t6_10t": 4400000, "11t_18t": 5400000, over_18t: 5800000 },
+            d3:  { under_1t: 3000000, "1t_3t49": 3400000, "3t5_7t5": 3800000, "7t6_10t": 4500000, "11t_18t": 5400000, over_18t: 6000000 },
+            d4:  { under_1t: 3200000, "1t_3t49": 3600000, "3t5_7t5": 4200000, "7t6_10t": 4800000, "11t_18t": 5500000, over_18t: 6200000 },
+            d5:  { under_1t: 3400000, "1t_3t49": 3800000, "3t5_7t5": 4000000, "7t6_10t": 4600000, "11t_18t": 5600000, over_18t: 6400000 },
+            d6:  { under_1t: 3600000, "1t_3t49": 4000000, "3t5_7t5": 4100000, "7t6_10t": 4800000, "11t_18t": 5800000, over_18t: 6500000 },
+            d7:  { under_1t: 3800000, "1t_3t49": 4100000, "3t5_7t5": 4800000, "7t6_10t": 5400000, "11t_18t": 5600000, over_18t: 6500000 },
+            d8:  { under_1t: 4000000, "1t_3t49": 4300000, "3t5_7t5": 4900000, "7t6_10t": 5600000, "11t_18t": 6200000, over_18t: 6800000 },
+            d9:  { under_1t: 4200000, "1t_3t49": 4500000, "3t5_7t5": 5100000, "7t6_10t": 5900000, "11t_18t": 6200000, over_18t: 7000000 },
+            d10: { under_1t: 4400000, "1t_3t49": 4900000, "3t5_7t5": 5200000, "7t6_10t": 6000000, "11t_18t": 6300000, over_18t: 7200000 },
+            d11: { under_1t: 4600000, "1t_3t49": 5100000, "3t5_7t5": 5300000, "7t6_10t": 6200000, "11t_18t": 6500000, over_18t: 7500000 },
+            d12: { under_1t: 4800000, "1t_3t49": 5200000, "3t5_7t5": 5500000, "7t6_10t": 6500000, "11t_18t": 6900000, over_18t: 7800000 }
+        };
+
+        const carDatabase = [
+            { brand: 'Hyundai', model: '-- Tự nhập tên Model bên dưới --', price: 0 },
+            { brand: 'Hyundai', model: 'HYUNDAI H150', price: 415000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI N250', price: 480000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI 250SL', price: 510000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI N500A', price: 540000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI N550L A', price: 570000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI N650L E', price: 620000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI W750', price: 750000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI W750L', price: 780000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI W11S', price: 820000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI W11SL', price: 850000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI W111XL', price: 890000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI SOLATI', price: 1080000000 },
+            { brand: 'Hyundai', model: 'HYUNDAI SOLATI DL ULUX 16', price: 1150000000 },
+
+            { brand: 'JAC', model: '-- Tự nhập tên Model bên dưới --', price: 0 },
+            { brand: 'JAC', model: 'JAC H200', price: 380000000 },
+            { brand: 'JAC', model: 'JAC H250', price: 410000000 },
+            { brand: 'JAC', model: 'JAC H360', price: 440000000 },
+            { brand: 'JAC', model: 'JAC N200S PRO', price: 445000000 },
+            { brand: 'JAC', model: 'JAC N250S PRO', price: 465000000 },
+            { brand: 'JAC', model: 'JAC N350S PRO', price: 505000000 },
+            { brand: 'JAC', model: 'JAC N250SL', price: 485000000 },
+            { brand: 'JAC', model: 'JAC N350SL', price: 525000000 },
+            { brand: 'JAC', model: 'JAC N350PLUS', price: 545000000 },
+            { brand: 'JAC', model: 'JAC N500', price: 530000000 },
+            { brand: 'JAC', model: 'JAC N650', price: 590000000 },
+            { brand: 'JAC', model: 'JAC N750PLUS', price: 650000000 },
+            { brand: 'JAC', model: 'JAC N800PLUS', price: 710000000 },
+            { brand: 'JAC', model: 'JAC N900PLUS', price: 740000000 },
+            { brand: 'JAC', model: 'JAC DAWOS', price: 820000000 },
+
+            { brand: 'SRM', model: '-- Tự nhập tên Model bên dưới --', price: 0 },
+            { brand: 'SRM', model: 'SRM S1', price: 210000000 },
+            { brand: 'SRM', model: 'SRM T10', price: 225000000 },
+            { brand: 'SRM', model: 'SRM K990', price: 178000000 },
+            { brand: 'SRM', model: 'SRM VAN', price: 245000000 },
+
+            { brand: 'Dongfeng', model: '-- Tự nhập tên Model bên dưới --', price: 0 },
+            { brand: 'Dongfeng', model: 'Dongfeng Captain', price: 460000000 },
+
+            { brand: 'FawTiger', model: '-- Tự nhập tên Model bên dưới --', price: 0 },
+            { brand: 'FawTiger', model: 'FawTiger 8 Tấn', price: 670000000 },
+
+            { brand: 'Đồng Vàng', model: '-- Tự nhập tên Model bên dưới --', price: 0 },
+            { brand: 'Đồng Vàng', model: 'ĐỒNG VÀNG NS700', price: 580000000 },
+            { brand: 'Đồng Vàng', model: 'ĐỒNG VÀNG D800', price: 690000000 },
+
+            { brand: 'Foton', model: '-- Tự nhập tên Model bên dưới --', price: 0 },
+            { brand: 'Foton', model: 'FOTON Auman C160', price: 780000000 },
+
+            { brand: 'Suzuki', model: '-- Tự nhập tên Model bên dưới --', price: 0 },
+            { brand: 'Suzuki', model: 'Super Carry Pro', price: 318000000 },
+
+            { brand: 'Teraco', model: '-- Tự nhập tên Model bên dưới --', price: 0 },
+            { brand: 'Teraco', model: 'Tera 100', price: 245000000 },
+
+            { brand: 'Chiến Thắng', model: '-- Tự nhập tên Model bên dưới --', price: 0 },
+            { brand: 'Chiến Thắng', model: 'Chiến Thắng Kenbo', price: 210000000 }
+        ];
+
+        const provinceDatabase = [
+            { name: 'TP. Hồ Chí Minh' }, { name: 'TP. Hà Nội' }, { name: 'TP. Cần Thơ' }, { name: 'TP. Đà Nẵng' }, { name: 'TP. Hải Phòng' },
+            { name: 'An Giang' }, { name: 'Bà Rịa - Vũng Tàu' }, { name: 'Bắc Giang' }, { name: 'Bắc Ninh' }, { name: 'Bến Tre' },
+            { name: 'Bình Định' }, { name: 'Bình Dương' }, { name: 'Bình Thuận' }, { name: 'Cà Mau' }, { name: 'Đắk Lắk' },
+            { name: 'Đồng Nai' }, { name: 'Đồng Tháp' }, { name: 'Gia Lai' }, { name: 'Hậu Giang' }, { name: 'Khánh Hòa' },
+            { name: 'Kiên Giang' }, { name: 'Lâm Đồng' }, { name: 'Long An' }, { name: 'Nghệ An' }, { name: 'Ninh Bình' },
+            { name: 'Phú Thọ' }, { name: 'Quảng Nam' }, { name: 'Quảng Ninh' }, { name: 'Sóc Trăng' }, { name: 'Tây Ninh' },
+            { name: 'Thái Nguyên' }, { name: 'Thừa Thiên Huế' }, { name: 'Tiền Giang' }, { name: 'Vĩnh Long' }
+        ];
+
+        function fmt(amount) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        }
+
+        function initProvinces() {
+            const provSelect = document.getElementById('provinceSelect');
+            provSelect.innerHTML = '';
+            provinceDatabase.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.name;
+                opt.innerText = p.name;
+                if (p.name === 'TP. Cần Thơ') opt.selected = true;
+                provSelect.appendChild(opt);
+            });
+        }
+
+        function updateModelList() {
+            const brand = document.getElementById('brandSelect').value;
+            const modelSelect = document.getElementById('modelSelect');
+            modelSelect.innerHTML = '';
+
+            const filtered = carDatabase.filter(c => c.brand === brand);
+            filtered.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.model;
+                opt.innerText = c.model;
+                opt.setAttribute('data-price', c.price);
+                modelSelect.appendChild(opt);
+            });
+
+            if (filtered.length > 0 && filtered[0].price > 0) {
+                document.getElementById('basePrice').value = filtered[0].price;
+            }
+            calculateAll();
+        }
+
+        function autoCalculateServiceFee() {
+            const distKey = document.getElementById('distanceGroup').value;
+            const payloadKey = document.getElementById('truckPayloadGroup').value;
+            const serviceInput = document.getElementById('feeService');
+
+            if (distKey !== 'manual' && feeMatrix[distKey] && feeMatrix[distKey][payloadKey]) {
+                serviceInput.value = feeMatrix[distKey][payloadKey];
+            }
+        }
+
+        function handleCustomInputs() {
+            const tndsVal = document.getElementById('feeTNDSSelect').value;
+            const tndsCustom = document.getElementById('feeTNDSCustom');
+            tndsCustom.classList.toggle('hidden', tndsVal !== 'custom');
+
+            const roadVal = document.getElementById('feeRoadSelect').value;
+            const roadCustom = document.getElementById('feeRoadCustom');
+            roadCustom.classList.toggle('hidden', roadVal !== 'custom');
+        }
+
+        function calculateAll() {
+            autoCalculateServiceFee();
+            handleCustomInputs();
+
+            // 1. Thông tin
+            const custName = document.getElementById('custName').value || '---';
+            const custPhone = document.getElementById('custPhone').value || '---';
+            const staffName = document.getElementById('staffName').value || '---';
+            const brand = document.getElementById('brandSelect').value;
+            
+            const selectedModel = document.getElementById('modelSelect').value;
+            const customModel = document.getElementById('customModel').value.trim();
+            const finalModelName = customModel ? customModel : selectedModel;
+            
+            const province = document.getElementById('provinceSelect').value;
+            const plateType = document.querySelector('input[name="plateType"]:checked').value;
+
+            // 2. Chi phí cơ bản
+            const basePrice = parseFloat(document.getElementById('basePrice').value) || 0;
+            const cashDiscount = parseFloat(document.getElementById('cashDiscount').value) || 0;
+            const netPrice = Math.max(0, basePrice - cashDiscount);
+
+            // 3. Phí lăn bánh
+            const taxPct = parseFloat(document.getElementById('taxPercent').value) || 0;
+            const taxAmount = (basePrice * taxPct) / 100;
+            
+            const tndsSel = document.getElementById('feeTNDSSelect').value;
+            let feeTNDS = tndsSel === 'custom' ? (parseFloat(document.getElementById('feeTNDSCustom').value) || 0) : (parseFloat(tndsSel) || 0);
+
+            const bodyInsRateVal = document.getElementById('feeBodyInsRate').value;
+            let feeBodyIns = 0;
+            if (bodyInsRateVal === 'custom') {
+                feeBodyIns = parseFloat(document.getElementById('feeBodyInsurance').value) || 0;
+            } else if (parseFloat(bodyInsRateVal) > 0) {
+                feeBodyIns = basePrice * parseFloat(bodyInsRateVal);
+                document.getElementById('feeBodyInsurance').value = Math.round(feeBodyIns);
+            } else {
+                feeBodyIns = 0;
+                document.getElementById('feeBodyInsurance').value = 0;
+            }
+
+            const roadSel = document.getElementById('feeRoadSelect').value;
+            let feeRoad = roadSel === 'custom' ? (parseFloat(document.getElementById('feeRoadCustom').value) || 0) : (parseFloat(roadSel) || 0);
+
+            const feeService = parseFloat(document.getElementById('feeService').value) || 0;
+
+            // Tổng lăn bánh đầy đủ (Trả góp: gồm bảo hiểm thân xe)
+            const totalRolloutInstallment = netPrice + taxAmount + feeTNDS + feeBodyIns + feeRoad + feeService;
+            
+            // Tổng lăn bánh mua tiền mặt (Không cộng bảo hiểm thân xe)
+            const totalRolloutCash = netPrice + taxAmount + feeTNDS + feeRoad + feeService;
+
+            // 4. Output UI
+            document.getElementById('outDate').innerText = new Date().toLocaleDateString('vi-VN');
+            document.getElementById('outCustName').innerText = custName;
+            document.getElementById('outCustPhone').innerText = custPhone;
+            document.getElementById('outStaffName').innerText = staffName;
+            document.getElementById('outCarFull').innerText = `${brand} ${finalModelName}`;
+            document.getElementById('outProvinceName').innerText = province;
+            document.getElementById('outPlateType').innerText = plateType;
+
+            document.getElementById('outBasePrice').innerText = fmt(basePrice);
+            document.getElementById('outCashDiscount').innerText = '-' + fmt(cashDiscount);
+            document.getElementById('outNetPrice').innerText = fmt(netPrice);
+            
+            document.getElementById('outTaxRate').innerText = taxPct + '%';
+            document.getElementById('outTax').innerText = fmt(taxAmount);
+            document.getElementById('outTNDS').innerText = fmt(feeTNDS);
+            document.getElementById('outBodyIns').innerText = fmt(feeBodyIns);
+            document.getElementById('outRoad').innerText = fmt(feeRoad);
+            document.getElementById('outService').innerText = fmt(feeService);
+
+            // Hiển thị 2 loại tổng chi phí
+            document.getElementById('outTotalCashPrice').innerText = fmt(totalRolloutCash);
+            document.getElementById('outTotalPrice').innerText = fmt(totalRolloutInstallment);
+
+            // Phụ kiện
+            const accs = [];
+            document.querySelectorAll('.acc-item:checked').forEach(i => accs.push(i.value));
+            document.getElementById('outAccList').innerText = accs.length > 0 ? accs.join(', ') : 'Không có';
+
+            // 5. Trả góp
+            const payType = document.querySelector('input[name="payType"]:checked').value;
+            const installmentBox = document.getElementById('installmentBox');
+            const outInstallmentDetail = document.getElementById('outInstallmentDetail');
+
+            if (payType === 'installment') {
+                installmentBox.classList.remove('hidden');
+                outInstallmentDetail.classList.remove('hidden');
+
+                const prepayPct = parseFloat(document.getElementById('prepayPercent').value) / 100;
+                const interestRateYear = parseFloat(document.getElementById('interestRate').value) / 100;
+                const loanTerm = parseInt(document.getElementById('loanTerm').value);
+
+                // Khoản vay tính trên tổng lăn bánh đầy đủ (có bảo hiểm thân xe)
+                const loanAmount = totalRolloutInstallment * (1 - prepayPct);
+                const prepayAmount = totalRolloutInstallment - loanAmount;
+
+                const monthlyPrincipal = loanAmount / loanTerm;
+                const monthlyInterestRate = interestRateYear / 12;
+
+                let remainingBalance = loanAmount;
+                let totalInterest = 0;
+                let scheduleHTML = '';
+
+                for (let m = 1; m <= loanTerm; m++) {
+                    const currentInterest = remainingBalance * monthlyInterestRate;
+                    const totalMonthlyPay = monthlyPrincipal + currentInterest;
+                    totalInterest += currentInterest;
+
+                    if (m <= 12) {
+                        scheduleHTML += `
+                            <tr class="${m % 2 === 0 ? 'bg-slate-50' : 'bg-white'}">
+                                <td class="p-1 font-semibold text-slate-700">Kỳ ${m}</td>
+                                <td class="p-1 text-right text-slate-600">${fmt(monthlyPrincipal)}</td>
+                                <td class="p-1 text-right text-slate-600">${fmt(currentInterest)}</td>
+                                <td class="p-1 text-right font-bold text-red-700 pr-2">${fmt(totalMonthlyPay)}</td>
+                            </tr>
+                        `;
+                    }
+                    remainingBalance -= monthlyPrincipal;
+                }
+
+                const firstMonthEMI = monthlyPrincipal + (loanAmount * monthlyInterestRate);
+                const totalPay = totalRolloutInstallment + totalInterest;
+
+                document.getElementById('outPrepayPct').innerText = (prepayPct * 100) + '%';
+                document.getElementById('outPrepay').innerText = fmt(prepayAmount);
+                document.getElementById('outLoan').innerText = fmt(loanAmount);
+                document.getElementById('outTerm').innerText = loanTerm + ' tháng';
+                document.getElementById('outFirstMonthEMI').innerText = fmt(firstMonthEMI) + '/tháng';
+                document.getElementById('outTotalInterest').innerText = fmt(totalInterest);
+                document.getElementById('outTotalPay').innerText = fmt(totalPay);
+
+                document.getElementById('scheduleTableBody').innerHTML = scheduleHTML;
+            } else {
+                installmentBox.classList.add('hidden');
+                outInstallmentDetail.classList.add('hidden');
+            }
+        }
+
+        function sendZalo() {
+            const phone = document.getElementById('custPhone').value;
+            const car = document.getElementById('outCarFull').innerText;
+            const total = document.getElementById('outTotalPrice').innerText;
+            const msg = encodeURIComponent(`Chào bạn, Showroom Ô Tô Tây Đô gửi báo giá xe ${car}.
+- Tổng giá trị lăn bánh dự kiến: ${total}.
+Liên hệ tư vấn thêm!`);
+            window.open(`https://zalo.me/${phone}?text=${msg}`, '_blank');
+        }
+
+        // Event listeners
+        document.getElementById('brandSelect').addEventListener('change', updateModelList);
+        document.getElementById('modelSelect').addEventListener('change', function() {
+            const price = this.options[this.selectedIndex]?.getAttribute('data-price');
+            if (price && price > 0) document.getElementById('basePrice').value = price;
+            calculateAll();
+        });
+
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('input', calculateAll);
+            el.addEventListener('change', calculateAll);
+        });
+
+        // Initial setup
+        initProvinces();
+        updateModelList();
+    </script>
+</body>
+</html>
